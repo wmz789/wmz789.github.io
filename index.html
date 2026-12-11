@@ -318,6 +318,42 @@ footer p.text-lg { font-size: 0.75rem; line-height: 1.9; letter-spacing: 0.02em;
 .contact-card h2 { font-size: 0.8125rem; }
 .contact-card > div, .contact-card > div p { font-size: 0.8125rem; line-height: 1.95; }
 .contact-card > div p.text-sm { font-size: 0.72rem; line-height: 1.8; }
+/* ===== 立体CTAボタン（2026-12-11） ===== */
+.btn-3d {
+  position: relative;
+  display: inline-block;
+  border-radius: 999px;
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(136, 70, 166, 0.86) 0%, rgba(104, 46, 132, 0.86) 50%, rgba(74, 30, 98, 0.88) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -2px 0 rgba(255,255,255,.14),
+    0 4px 0 rgba(84, 35, 110, 0.72),
+    0 8px 0 rgba(54, 19, 72, 0.52),
+    0 14px 20px rgba(90, 30, 120, 0.26);
+  transform: translateY(-3px);
+  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease;
+}
+.btn-3d:hover {
+  transform: translateY(-5px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -2px 0 rgba(255,255,255,.14),
+    0 5px 0 rgba(84, 35, 110, 0.72),
+    0 10px 0 rgba(54, 19, 72, 0.52),
+    0 18px 24px rgba(90, 30, 120, 0.3);
+}
+.btn-3d:active {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.4),
+    0 1px 0 rgba(84, 35, 110, 0.8),
+    0 2px 0 rgba(54, 19, 72, 0.6),
+    0 4px 8px rgba(90, 30, 120, 0.24);
+}
 </style>
 </head>
 <body class="sakura-bg">
@@ -436,7 +472,7 @@ footer p.text-lg { font-size: 0.75rem; line-height: 1.9; letter-spacing: 0.02em;
 同じページでは、校内に展示されていたパネルをもとに、東桜小学校の80年のあゆみも紹介しています。第30義校として設立された明治5年から、戦後の3校合併、児童数の変化まで、年表と写真で振り返ります。
 </p>
 <p class="mt-6 text-center">
-<a class='inline-block px-6 py-3 rounded-full text-white font-medium' href='/mochi.html' style='background: rgba(93, 38, 120, 0.85);'>もちつき大会と東桜小学校の80年のページを見る →</a>
+<a class='inline-block px-6 py-3 rounded-full text-white font-medium btn-3d' href='/mochi.html'>もちつき大会と東桜小学校の80年のページを見る →</a>
 </p>
 </div>
 
@@ -499,7 +535,7 @@ footer p.text-lg { font-size: 0.75rem; line-height: 1.9; letter-spacing: 0.02em;
 </figure>
 </div>
 <p class="mt-6 text-center">
-<a class='inline-block px-6 py-3 rounded-full text-white font-medium' href='/golf.html' style='background: rgba(93, 38, 120, 0.85);'>グラウンド・ゴルフ大会のページを見る →</a>
+<a class='inline-block px-6 py-3 rounded-full text-white font-medium btn-3d' href='/golf.html'>グラウンド・ゴルフ大会のページを見る →</a>
 </p>
 </div>
 
@@ -662,7 +698,7 @@ footer p.text-lg { font-size: 0.75rem; line-height: 1.9; letter-spacing: 0.02em;
 <!-- 5. 健身健康 -->
 <section id="kenko" class="section-card scroll-mt-24">
 <h2 class="text-2xl md:text-3xl font-bold border-sakura pl-4 mb-4 text-gray-800">健身健康：気功・八段錦で、からだを整える</h2>
-<a class="inline-block px-6 py-3 rounded-full text-white font-medium mb-2" href="https://hachidankin-nagoya.netlify.app/" target="_blank" rel="noopener" style="background: rgba(93, 38, 120, 0.85);">八段錦のページを見る →</a>
+<a class="inline-block px-6 py-3 rounded-full text-white font-medium mb-2 btn-3d" href="https://hachidankin-nagoya.netlify.app/" target="_blank" rel="noopener">八段錦のページを見る →</a>
 </section>
 </main>
 <!-- フッター -->

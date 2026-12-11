@@ -252,6 +252,42 @@ nav a:active {
   nav li { border: none !important; padding: 0 !important; }
   nav a { font-size: 0.8rem !important; padding: 0.55rem 0.3rem !important; transform: translateY(-3px); }
 }
+/* ===== 立体CTAボタン（2026-12-11） ===== */
+.btn-3d {
+  position: relative;
+  display: inline-block;
+  border-radius: 999px;
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(136, 70, 166, 0.86) 0%, rgba(104, 46, 132, 0.86) 50%, rgba(74, 30, 98, 0.88) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.45),
+    inset 0 -2px 0 rgba(255,255,255,.14),
+    0 4px 0 rgba(84, 35, 110, 0.72),
+    0 8px 0 rgba(54, 19, 72, 0.52),
+    0 14px 20px rgba(90, 30, 120, 0.26);
+  transform: translateY(-3px);
+  transition: transform .12s ease, box-shadow .12s ease, filter .2s ease;
+}
+.btn-3d:hover {
+  transform: translateY(-5px);
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.5),
+    inset 0 -2px 0 rgba(255,255,255,.14),
+    0 5px 0 rgba(84, 35, 110, 0.72),
+    0 10px 0 rgba(54, 19, 72, 0.52),
+    0 18px 24px rgba(90, 30, 120, 0.3);
+}
+.btn-3d:active {
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.4),
+    0 1px 0 rgba(84, 35, 110, 0.8),
+    0 2px 0 rgba(54, 19, 72, 0.6),
+    0 4px 8px rgba(90, 30, 120, 0.24);
+}
 </style>
 </head>
 <body>
@@ -377,7 +413,7 @@ nav a:active {
 </section>
 
 <section class="section-card text-center">
-<a class='inline-block px-6 py-3 rounded-full text-white font-medium' href='/' style='background: var(--sakura-dark);'>← 東桜学区ホームへ戻る</a>
+<a class='inline-block px-6 py-3 rounded-full text-white font-medium btn-3d' href='/'>← 東桜学区ホームへ戻る</a>
 </section>
 
 </main>
