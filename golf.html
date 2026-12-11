@@ -208,48 +208,49 @@ table.fact-table td { font-size: 0.85rem !important; line-height: 1.8; }
 table.fact-table tr:last-child { border-bottom: none; }
 }
 /* ===== 立体ナビボタン（2026-12-11） ===== */
-nav ul { display: flex !important; gap: 0.7rem; padding: 0.85rem 0.6rem !important; }
+nav ul { display: flex !important; gap: 0.75rem; padding: 0.9rem 0.6rem 1.15rem !important; }
 nav li { flex: 1 1 0; width: auto !important; padding: 0 !important; border: none !important; background: none !important; }
 nav li:hover { background: none !important; }
 nav a {
   display: block;
   padding: 0.62rem 0.4rem !important;
-  border-radius: 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid #e9b3cd;
   font-weight: 700 !important;
-  color: #8c2350 !important;
+  color: #86204c !important;
   text-align: center;
-  background: linear-gradient(180deg, #fffdfe 0%, #fdeaf3 52%, #f8d3e3 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #fdeaf3 45%, #f6c8dd 100%);
   box-shadow:
     inset 0 1px 0 #ffffff,
-    inset 0 -2px 0 rgba(255,255,255,.65),
-    0 3px 0 #e8b9cf,
-    0 6px 0 #d98cb2,
-    0 10px 16px rgba(160,40,90,.20);
-  transform: translateY(-3px);
+    inset 0 -3px 0 rgba(255,255,255,.55),
+    0 4px 0 #e9b2cd,
+    0 8px 0 #cf7ea9,
+    0 12px 16px rgba(150,40,85,.22);
+  transform: translateY(-4px);
   transition: transform .12s ease, box-shadow .12s ease, background .2s ease;
 }
 nav a:hover {
-  transform: translateY(-5px);
-  background: linear-gradient(180deg, #fffefe 0%, #fde3ef 50%, #f6c6db 100%);
+  transform: translateY(-6px);
+  background: linear-gradient(180deg, #ffffff 0%, #fde1ee 42%, #f3bcd4 100%);
   box-shadow:
     inset 0 1px 0 #ffffff,
-    inset 0 -2px 0 rgba(255,255,255,.6),
-    0 4px 0 #e8b9cf,
-    0 8px 0 #d4749f,
-    0 16px 22px rgba(160,40,90,.26);
+    inset 0 -3px 0 rgba(255,255,255,.5),
+    0 5px 0 #e9b2cd,
+    0 10px 0 #c76f9d,
+    0 16px 20px rgba(150,40,85,.26);
 }
 nav a:active {
-  transform: translateY(0);
+  transform: translateY(-1px);
   box-shadow:
     inset 0 1px 0 #ffffff,
-    0 1px 0 #e8b9cf,
-    0 2px 0 #d98cb2,
-    0 4px 8px rgba(160,40,90,.18);
+    0 1px 0 #e9b2cd,
+    0 2px 0 #cf7ea9,
+    0 4px 6px rgba(150,40,85,.18);
 }
 @media (max-width: 640px) {
-  nav ul { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0.65rem; padding: 0.75rem 0.7rem !important; }
+  nav ul { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 0.7rem; padding: 0.8rem 0.75rem 1.1rem !important; }
   nav li { border: none !important; padding: 0 !important; }
-  nav a { font-size: 0.8rem !important; padding: 0.55rem 0.3rem !important; }
+  nav a { font-size: 0.8rem !important; padding: 0.55rem 0.3rem !important; transform: translateY(-3px); }
 }
 </style>
 </head>
