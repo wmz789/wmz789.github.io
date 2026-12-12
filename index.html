@@ -140,6 +140,39 @@ width: 100%;
 height: 100%;
 border: 0;
 }
+.video-facade {
+position: absolute;
+inset: 0;
+width: 100%;
+height: 100%;
+padding: 0;
+border: 0;
+cursor: pointer;
+background: #111 center / cover no-repeat;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.video-play-icon {
+position: relative;
+width: 76px;
+height: 54px;
+border-radius: 12px;
+background: rgba(0, 0, 0, 0.6);
+box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+transition: background 0.2s ease;
+}
+.video-play-icon::after {
+content: "";
+position: absolute;
+left: 50%;
+top: 50%;
+transform: translate(-30%, -50%);
+border-style: solid;
+border-width: 11px 0 11px 19px;
+border-color: transparent transparent transparent #fff;
+}
+.video-facade:hover .video-play-icon { background: rgba(214, 45, 85, 0.85); }
 .nav-item { transition: background-color 0.2s ease; }
 .nav-item a { transition: color 0.2s ease; }
 .video-frame {
@@ -761,15 +794,17 @@ section.scroll-mt-24 { scroll-margin-top: 7.5rem !important; }
 </p>
 <h3 class="text-xl md:text-2xl font-bold border-sakura pl-4 mb-3 text-gray-800">令和8年12月8日 給食会</h3>
 <p class="text-gray-700 text-lg mb-4 leading-relaxed">
-クリスマスを祝いながら給食会を開催しました。食事前には八段錦でからだをほぐし、テーブルを囲んで笑顔あふれるひとときとなりました。
+クリスマスを祝いながら給食会を開催しました。テーブルを囲んで笑顔あふれるひとときとなりました。
 </p>
-<div class="video-embed">
-<iframe src="https://www.youtube.com/embed/EK0fLt0yRQU" title="令和8年12月8日 給食会" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<div class="video-embed" data-video-id="EK0fLt0yRQU" data-video-title="令和8年12月8日 給食会">
+<button type="button" class="video-facade" aria-label="令和8年12月8日 給食会 の動画を再生">
+<span class="video-play-icon" aria-hidden="true"></span>
+</button>
 </div>
 <div class="img-grid mb-4">
 <figure class="figure-card">
-<img src="images/img-13.webp" alt="東桜学区の給食会（ふれあい給食会）のチラシ" loading="lazy" style="aspect-ratio:4/3; object-fit:cover;">
-<figcaption class="figure-caption">ふれあい給食会のチラシ。手作り味噌汁とお弁当を提供します。</figcaption>
+<img src="images/img-kyushoku-20261110.webp" alt="令和8年11月10日の給食会で、お弁当を囲む参加者" loading="lazy" style="aspect-ratio:4/3; object-fit:cover;">
+<figcaption class="figure-caption">令和8年11月10日 給食会。お弁当を囲んで、ゆっくりと食事を楽しみます。</figcaption>
 </figure>
 <figure class="figure-card">
 <img src="images/img-14.webp" alt="誕生日お祝い" loading="lazy" style="aspect-ratio:9/16; object-fit:cover;">
@@ -932,6 +967,36 @@ target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
   stage.addEventListener('dblclick', function () {
     if (scale > 1) { reset(); } else { scale = 2.2; apply(); }
+  });
+})();
+</script>
+<script>
+(function () {
+  var box = document.querySelector('.video-embed[data-video-id]');
+  if (!box) return;
+  var id = box.getAttribute('data-video-id');
+  var title = box.getAttribute('data-video-title') || '';
+  var facade = box.querySelector('.video-facade');
+  if (!facade) return;
+
+  var poster = new Image();
+  poster.onload = function () {
+    facade.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg")';
+  };
+  poster.onerror = function () {
+    facade.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/hqdefault.jpg")';
+  };
+  poster.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+
+  facade.addEventListener('click', function () {
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+    frame.title = title;
+    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.setAttribute('allowfullscreen', '');
+    box.innerHTML = '';
+    box.appendChild(frame);
   });
 })();
 </script>
