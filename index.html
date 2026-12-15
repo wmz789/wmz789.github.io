@@ -548,6 +548,20 @@ section.scroll-mt-24 { scroll-margin-top: 7.5rem !important; }
 2026年（令和8年）12月6日に行われた<a class='underline font-medium' href='/mochi.html' style='color: var(--sakura-dark);'>もちつき大会</a>と、東桜小学校の80年のあゆみをまとめたページを公開しました。
 </p>
 
+<div id="school-song" class="scroll-mt-24">
+<h3 class="text-base md:text-lg font-bold border-sakura pl-4 mb-4 text-gray-800 mt-10">
+東桜小学校の校歌『ぼくらは太陽』
+</h3>
+<p class="text-gray-700 text-lg mb-6 leading-relaxed">
+東桜小学校は明治 5 年の第三十義校に源を持ち、戦災を経て昭和 21 年に東新・高岳・久屋の三校が統合、翌年に東桜小学校となりました。昭和 31 年に愛唱歌『ぼくらは太陽』が誕生し、平成 9 年に校歌へ。80 年の歴史を、子どもたちの歌声とともに。
+</p>
+<div class="video-embed" data-video-id="qUuv7U4P2iI" data-video-title="東桜小学校の校歌『ぼくらは太陽』">
+<button type="button" class="video-facade" aria-label="東桜小学校の校歌『ぼくらは太陽』 の動画を再生">
+<span class="video-play-icon" aria-hidden="true"></span>
+</button>
+</div>
+</div>
+
 <div id="mochi" class="scroll-mt-24">
 <h3 class="text-base md:text-lg font-bold border-sakura pl-4 mb-4 text-gray-800 mt-10">
 もちつき大会
@@ -972,31 +986,32 @@ target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 </script>
 <script>
 (function () {
-  var box = document.querySelector('.video-embed[data-video-id]');
-  if (!box) return;
-  var id = box.getAttribute('data-video-id');
-  var title = box.getAttribute('data-video-title') || '';
-  var facade = box.querySelector('.video-facade');
-  if (!facade) return;
+  var boxes = document.querySelectorAll('.video-embed[data-video-id]');
+  boxes.forEach(function (box) {
+    var id = box.getAttribute('data-video-id');
+    var title = box.getAttribute('data-video-title') || '';
+    var facade = box.querySelector('.video-facade');
+    if (!facade) return;
 
-  var poster = new Image();
-  poster.onload = function () {
-    facade.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg")';
-  };
-  poster.onerror = function () {
-    facade.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/hqdefault.jpg")';
-  };
-  poster.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
+    var poster = new Image();
+    poster.onload = function () {
+      facade.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg")';
+    };
+    poster.onerror = function () {
+      facade.style.backgroundImage = 'url("https://i.ytimg.com/vi/' + id + '/hqdefault.jpg")';
+    };
+    poster.src = 'https://i.ytimg.com/vi/' + id + '/maxresdefault.jpg';
 
-  facade.addEventListener('click', function () {
-    var frame = document.createElement('iframe');
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
-    frame.title = title;
-    frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.setAttribute('allowfullscreen', '');
-    box.innerHTML = '';
-    box.appendChild(frame);
+    facade.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&modestbranding=1';
+      frame.title = title;
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.setAttribute('allowfullscreen', '');
+      box.innerHTML = '';
+      box.appendChild(frame);
+    });
   });
 })();
 </script>
